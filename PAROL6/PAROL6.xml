@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PAROL6 - bibliothèque pour le plugin Robots (Grasshopper).
+  À placer avec PAROL6.3dm dans Documents\Robots.
+  Calque 3DM attendu : RobotArm.KUKA.PAROL6 (sous-calques 0 à 6).
+  Repère : origine sur l'axe de J1 au bas de la base, Z vers le haut, X vers l'avant.
+  Pose zéro = pose standby du PAROL6 : bras vertical, avant-bras horizontal vers +X.
+  Unités : longueurs en mm, angles et plages en degrés, vitesses en degrés/s.
+  Valeurs articulaires = angles PAROL6 relatifs à la pose standby.
+
+  Version 3 : sens des joints alignés sur la figure officielle du PAROL6 (attribut sign).
+    Sens positif : J1 antihoraire vu de dessus, J2 penche le bras vers l'avant,
+    J3 relève l'avant-bras, J4 et J6 autour de -X, J5 relève la pince.
+  À CONFIRMER : d6 (J6), maxspeed (valeurs provisoires).
+-->
+<RobotSystems>
+  <RobotSystem name="PAROL6" manufacturer="KUKA" controller="PAROL6">
+    <Mechanisms group="0">
+      <RobotArm manufacturer="KUKA" model="PAROL6" payload="0.5">
+
+        <Base x="0" y="0" z="0" q1="1" q2="0" q3="0" q4="0" />
+
+        <Joints>
+          <Revolute number="1" a="23.42" d="110.5" alpha="-90" theta="0" sign="1"
+                    minrange="-123.05" maxrange="123.05" maxspeed="100" />
+
+          <Revolute number="2" a="180" d="0" alpha="0" theta="-90" sign="1"
+                    minrange="-55.01" maxrange="86.63" maxspeed="100" />
+
+          <Revolute number="3" a="43.5" d="0" alpha="-90" theta="0" sign="-1"
+                    minrange="-72.13" maxrange="107.87" maxspeed="100" />
+
+          <Revolute number="4" a="0" d="176.35" alpha="90" theta="0" sign="-1"
+                    minrange="-105.47" maxrange="105.47" maxspeed="100" />
+
+          <Revolute number="5" a="0" d="0" alpha="-90" theta="0" sign="-1"
+                    minrange="-90" maxrange="90" maxspeed="100" />
+
+          <Revolute number="6" a="0" d="62.8" alpha="0" theta="0" sign="-1"
+                    minrange="-360" maxrange="360" maxspeed="100" />
+        </Joints>
+
+      </RobotArm>
+    </Mechanisms>
+  </RobotSystem>
+</RobotSystems>

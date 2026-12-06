@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RobotSystems>
+  <RobotSystem name="HC10" manufacturer="Yaskawa" controller="YRC1000">
+    <Mechanisms group="0">
+      <RobotArm manufacturer="Yaskawa" model="HC10" payload="10">
+
+        <Base x="0" y="0" z="0" q1="1" q2="0" q3="0" q4="0" />
+
+        <Joints>
+			<Revolute number="1" a="0"   d="275"  minrange="-180" maxrange="180" maxspeed="130" controllerSign="1"  controllerOffset="0"   pulsesPerDegree="2671.304" />
+			<Revolute number="2" a="700" d="0"    minrange="-180" maxrange="180" maxspeed="130" controllerSign="-1" controllerOffset="-90" pulsesPerDegree="2671.304" />
+			<Revolute number="3" a="0"   d="0"    minrange="-5"   maxrange="355" maxspeed="180" controllerSign="1"  controllerOffset="90"  pulsesPerDegree="2347.415" />
+			<Revolute number="4" a="0"   d="500"  minrange="-180" maxrange="180" maxspeed="180" controllerSign="-1" controllerOffset="0"   pulsesPerDegree="1619.145" />
+			<Revolute number="5" a="0"   d="-162" minrange="-180" maxrange="180" maxspeed="250" controllerSign="1"  controllerOffset="0"   pulsesPerDegree="1619.145" />
+			<Revolute number="6" a="0"   d="130"  minrange="-180" maxrange="180" maxspeed="250" controllerSign="-1" controllerOffset="180"   pulsesPerDegree="1619.145" />
+        </Joints>
+
+      </RobotArm>
+    </Mechanisms>
+
+    <IO useControllerNumbering="true" />
+  </RobotSystem>
+</RobotSystems>
