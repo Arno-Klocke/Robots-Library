@@ -9,10 +9,9 @@ Maintained by Arno Klocke, Bayonne (France) -
 
 | Folder | Robot | Notes |
 |---|---|---|
-| `YaskawaHC10/` | Yaskawa HC10 (YRC1000) | Declared with `manufacturer="Yaskawa"`: needs the [`yaskawa` branch of my fork](https://github.com/Arno-Klocke/Robots/tree/yaskawa). Per-axis `controllerSign`, `controllerOffset` and `pulsesPerDegree` are read from the XML. |
-| `YaskawaAR2010/` | Yaskawa AR2010 + R2L positioner (J7/J8) | Four variants: `YaskawaAR2010`, `_2`, `_3` and `_no_lim` (no joint limits). Declared as `manufacturer="KUKA"` in these files. |
+| `YaskawaHC10/` | Yaskawa HC10 (YRC1000) | Declared with `manufacturer="Yaskawa"`: needs the [`yaskawa` branch of my fork](https://github.com/Arno-Klocke/Robots/tree/yaskawa). Per-axis `controllerSign`, `controllerOffset`, `pulseSign`, `pulseOffset` and `pulsesPerDegree` are read from the XML. |
+| `YaskawaAR2010_R2L/` | Yaskawa AR2010 + R2L positioner (J7/J8) | Two variants: `YaskawaAR2010_R2L` and `_COL` (collision meshes). Declared with `manufacturer="Yaskawa"`: needs the [`yaskawa` branch of my fork](https://github.com/Arno-Klocke/Robots/tree/yaskawa). Joint degrees follow the Joint frame of the pendant. |
 | `PAROL6/` | PAROL6 desktop robot | See the comments at the top of `PAROL6.xml` for axis conventions. |
-| `TX2-90L/` | Staubli TX2-90L | Two variants: `TX2-90L` and `TX2-90L-2`. |
 | `KIT-DDF/` | Igus ReBeL 6DOF | |
 
 ## Usage

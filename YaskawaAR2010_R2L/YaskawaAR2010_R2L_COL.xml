@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RobotSystems>
+  <RobotSystem name="AR2010_R2L_COL" manufacturer="Yaskawa" controller="YRC1000">
+    <Mechanisms group="0">
+      <!-- Spherical wrist: the solver is named explicitly. Without the solver attribute a Yaskawa arm uses NonSphericalWristKinematics (HC10). -->
+      <RobotArm manufacturer="Yaskawa" model="AR2010" payload="12" solver="SphericalWristKinematics">
+
+        <Base x="0" y="0" z="0" q1="1" q2="0" q3="0" q4="0" />
+
+        <!-- Controller degrees are the angles of the Joint frame of the pendant (and of MotoSim).
+             Limits (minrange/maxrange) are in these degrees.
+             Controller degrees = controllerSign * (solver degrees + controllerOffset).
+             Pulses = pulsesPerDegree * (pulseSign * controller degrees + pulseOffset).
+             Pulse zero is the Joint pose S 0, L 90, U -90, R 0, B 0, T 0. -->
+        <Joints>
+          <Revolute number="1" a="150" d="505"
+                    minrange="-180" maxrange="180" maxspeed="210"
+                    controllerSign="1" controllerOffset="0" pulseSign="1" pulseOffset="0" pulsesPerDegree="1341.380" />
+
+          <Revolute number="2" a="760" d="0" θ="90"
+                    minrange="-65" maxrange="195" maxspeed="210"
+                    controllerSign="1" controllerOffset="0" pulseSign="-1" pulseOffset="90" pulsesPerDegree="1907.674" />
+
+          <Revolute number="3" a="200" d="0"
+                    minrange="-176" maxrange="70" maxspeed="220"
+                    controllerSign="1" controllerOffset="-90" pulseSign="1" pulseOffset="90" pulsesPerDegree="1592.889" />
+
+          <Revolute number="4" a="0" d="1082"
+                    minrange="-150" maxrange="150" maxspeed="435"
+                    controllerSign="1" controllerOffset="0" pulseSign="-1" pulseOffset="0" pulsesPerDegree="1022.862" />
+
+          <Revolute number="5" a="0" d="0"
+                    minrange="-135" maxrange="90" maxspeed="435"
+                    controllerSign="1" controllerOffset="0" pulseSign="1" pulseOffset="0" pulsesPerDegree="980.239" />
+
+          <Revolute number="6" a="0" d="100" θ="-180"
+                    minrange="-210" maxrange="210" maxspeed="700"
+                    controllerSign="1" controllerOffset="180" pulseSign="-1" pulseOffset="0" pulsesPerDegree="454.754" />
+        </Joints>
+
+      </RobotArm>
+
+      <!-- External axes J7 and J8 are entered in controller (pendant) degrees, like the robot joints. -->
+      <Positioner manufacturer="Yaskawa" model="R2L" payload="1000">
+
+        <Base x="1201.478" y="3.969" z="49.538" q1="0.705448" q2="-0.001193" q3="0.002218" q4="0.708757" />
+
+        <Joints>
+          <Revolute number="7" a="0" d="0" 
+                    minrange="-120" maxrange="120" maxspeed="135"
+                    controllerSign="1" controllerOffset="0" pulseSign="1" pulseOffset="0" pulsesPerDegree="2025.244" />
+
+          <Revolute number="8" a="0" d="-199" θ="-90"
+                    minrange="-3600" maxrange="3600" maxspeed="163"
+                    controllerSign="-1" controllerOffset="0" pulseSign="1" pulseOffset="0" pulsesPerDegree="1678.222" />
+        </Joints>
+
+      </Positioner>
+    </Mechanisms>
+
+    <IO useControllerNumbering="true" />
+  </RobotSystem>
+</RobotSystems>
